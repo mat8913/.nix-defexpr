@@ -153,6 +153,7 @@ pkgs = rec {
   runsway-text = nixpkgs.writeText "runsway-text" ''
     #!/bin/sh
 
+    export XDG_SESSION_TYPE=wayland
     exec systemd-run --user --scope -u sway -G -- sway --config "$HOME"/.nix-profile/etc/my-sway.conf
   '';
 
